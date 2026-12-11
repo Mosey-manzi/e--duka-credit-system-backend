@@ -21,7 +21,7 @@ import com.auca.eduka.service.ShopService;
 
 
 @RestController
-@RequestMapping("/api/shop")
+@RequestMapping("/api/shops")
 public class ShopController {
 
     @Autowired
