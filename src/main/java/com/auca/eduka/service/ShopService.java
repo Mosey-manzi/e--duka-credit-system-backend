@@ -41,6 +41,7 @@ public class ShopService {
         Shop shop = found.get();
         shop.setShopNumber(newData.getShopNumber());
         shop.setName(newData.getName());
+        shopRepo.save(shop);
         return "Shop updated successfully";
     }
     public String deleteShop(UUID id){
