@@ -2,6 +2,7 @@ package com.auca.eduka.controller;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,6 +63,14 @@ public class CreditRequestController {
             creditServ.getCreditRequestBetweenDates
             (startDate, endDate),
             HttpStatus.OK);
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getById(@PathVariable UUID id) {
+        Optional<CreditRequest> credit = creditServ.getCreditRequestById(id);
+        if (credit.isEmpty()) {
+            return new ResponseEntity<>("The credit request with that id does not exist", HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(credit.get(), HttpStatus.OK);
     }
 
     @GetMapping("/stats/by-status")
